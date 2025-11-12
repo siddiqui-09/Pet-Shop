@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pet Shop NYC – Your trusted pet store in New York offering premium supplies, grooming, training, and expert care for dogs, cats, birds, and more in Manhattan." />
+    <meta name="keywords" content="pet shop New York, pet supplies NYC, dog grooming Manhattan, cat toys Brooklyn, pet store NY" />
+    <title>Pet Shop NYC | Premium Pet Supplies & Services in New York</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <style>
+        /* Reset & Base Styles */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        /* Layout */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #4CAF50;
+        }
+        .logo span {
+            color: #2196F3;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        nav a {
+            font-weight: 600;
+            color: #444;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: #4CAF50; }
+
+        /* Mobile Menu */
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .mobile-toggle { display: block; }
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                display: none;
+            }
+            nav ul.active { display: flex; }
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1548767797-d8c844163c4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+        }
+        #hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        #hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #388E3C;
+            transform: translateY(-3px);
+        }
+
+        /* Section General */
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: #666;
+        }
+
+        /* Services */
+        #services {
+            background: #f5f5f5;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #4CAF50;
+        }
+
+        /* Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+        .product-img {
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 1.5rem;
+        }
+        .product-price {
+            color: #4CAF50;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Testimonials */
+        #testimonials {
+            background: #f5f5f5;
+        }
+        .testimonials-slider {
+            display: flex;
+            overflow: hidden;
+            gap: 2rem;
+            padding: 1rem 0;
+        }
+        .testimonial {
+            min-width: 100%;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            font-style: italic;
+            color: #555;
+        }
+        .testimonial-author {
+            margin-top: 1rem;
+            font-weight: 600;
+            color: #333;
+            font-style: normal;
+        }
+
+        /* Contact Form */
+        #contact {
+            background: white;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        .contact-info p {
+            margin-bottom: 0.8rem;
+            color: #555;
+        }
+        .contact-info .highlight {
+            color: #4CAF50;
+            font-weight: 600;
+        }
+        form {
+            display: grid;
+            gap: 1rem;
+        }
+        input, textarea {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+        }
+        .social-links {
+            margin-top: 1rem;
+        }
+        .social-links a {
+            color: #aaa;
+            margin: 0 10px;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        .social-links a:hover {
+            color: #4CAF50;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            #hero h2 { font-size: 2.5rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .section-title { font-size: 2rem; }
+            #hero { padding: 100px 20px; }
+            .testimonials-slider { flex-direction: column; }
+            .testimonial { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <h1>Pet Shop <span>NYC</span></h1>
+            </div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="mobile-toggle" id="mobile-toggle">Menu</div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <h2>Your Pet's Happy Place in NYC</h2>
+            <p>Premium pet supplies, professional grooming, training classes, and expert care — all under one roof in the heart of Manhattan.</p>
+            <a href="#contact" class="btn">Visit Us Today</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Our Pet Services</h2>
+            <p class="section-subtitle">Tailored care to keep your pets healthy, happy, and thriving in the city.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">Scissors</div>
+                    <h3>Professional Grooming</h3>
+                    <p>Baths, haircuts, nail trims, and spa treatments by certified groomers. Starting at $50.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">Target</div>
+                    <h3>Obedience Training</h3>
+                    <p>Group & private classes for puppies and adult dogs. Master city manners in 6 weeks.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">Stethoscope</div>
+                    <h3>Vet Partnerships</h3>
+                    <p>On-site consultations and referrals to top NYC veterinarians for check-ups and vaccines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-subtitle">Curated selection of premium food, toys, and accessories for every pet.</p>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Organic Grain-Free Dog Food - Pet Shop NYC" class="product-img">
+                    <div class="product-info">
+                        <h3>Organic Grain-Free Dog Food</h3>
+                        <p class="product-price">$29.99</p>
+                        <p>Human-grade ingredients, vet-approved for sensitive stomachs.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Interactive Laser Cat Toy - Pet Supplies NYC" class="product-img">
+                    <div class="product-info">
+                        <h3>Smart Laser Cat Toy</h3>
+                        <p class="product-price">$24.99</p>
+                        <p>Auto-rotating laser keeps cats entertained for hours.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1544551762-8cba743f2f8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Luxury Bird Cage - Pet Store Manhattan" class="product-img">
+                    <div class="product-info">
+                        <h3>Luxury Parrot Cage</h3>
+                        <p class="product-price">$89.99</p>
+                        <p>Spacious, durable, with playtop and seed guards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Happy Pet Parents</h2>
+            <p class="section-subtitle">Real stories from NYC pet owners who trust us with their furry family.</p>
+            <div class="testimonials-slider" id="testimonials-slider">
+                <div class="testimonial">
+                    <p>"Best pet shop in New York! The grooming team transformed my poodle into a superstar. So gentle and professional."</p>
+                    <p class="testimonial-author">— Jessica L., Upper West Side</p>
+                </div>
+                <div class="testimonial">
+                    <p>"Finally found a store with premium cat food that doesn’t upset my Persian’s stomach. Staff is incredibly knowledgeable!"</p>
+                    <p class="testimonial-author">— Michael R., Brooklyn Heights</p>
+                </div>
+                <div class="testimonial">
+                    <p>"The training classes helped my rescue dog adjust to city life. Worth every penny. Highly recommend!"</p>
+                    <p class="testimonial-author">— Emily T., Chelsea</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-subtitle">Have questions? Want to book a service? We’re here to help!</p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Visit Our Store</h3>
+                    <p><strong class="highlight">Address:</strong> 123 Pet Street, Manhattan, NY 10001</p>
+                    <p><strong class="highlight">Phone:</strong> <a href="tel:+12125551234">(212) 555-1234</a></p>
+                    <p><strong class="highlight">Email:</strong> <a href="mailto:info@petshopnyc.com">info@petshopnyc.com</a></p>
+                    <p><strong class="highlight">Hours:</strong><br>
+                        Mon–Sat: 9AM–7PM<br>
+                        Sunday: 10AM–5PM
+                    </p>
+                </div>
+                <form id="contact-form">
+                    <input type="text" placeholder="Your Name" required />
+                    <input type="email" placeholder="Your Email" required />
+                    <input type="text" placeholder="Subject" />
+                    <textarea placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Pet Shop NYC. All rights reserved. Your trusted pet store in New York.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook">Facebook</a>
+                <a href="#" aria-label="Instagram">Instagram</a>
+                <a href="#" aria-label="Twitter">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Simple Testimonial Slider (Auto-rotate every 5s)
+        const slider = document.getElementById('testimonials-slider');
+        const slides = slider.children;
+        let current = 0;
+        setInterval(() => {
+            current = (current + 1) % slides.length;
+            slider.style.transform = `translateX(-${current * 100}%)`;
+        }, 5000);
+
+        // Form Submission (Demo Alert)
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Your message has been sent. We’ll get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
